@@ -912,11 +912,12 @@ function estadoBody(snap, novedades, en) {
   });
   out.push({ type: "Card", key: "stats_card", variant: "outlined", children: [{ type: "Column", gap: 8, children: statsChildren }] });
 
-  out.push({ type: "Card", key: "donate_card", title: "Donar", titleEn: "Donate", children: [
-    { type: "Text", key: "donate_hint", text: "Elige método de pago", textEn: "Choose a payment method" },
-    { type: "Row", key: "donate_row", wrap: true, gap: 8, children: [
-      { type: "ElevatedButton", key: "donate_kofi", labelText: "Ko-fi", labelTextEn: "Ko-fi", onPressed: { go: { url: { href: "https://ko-fi.com/JuandreXter" } } } },
-      { type: "ElevatedButton", key: "donate_mp", labelText: "MercadoPago", labelTextEn: "MercadoPago", onPressed: { go: { url: { href: "https://link.mercadopago.com.co/juandrexterplugins" } } } }
+  out.push({ type: "ElevatedButton", key: "donate_btn_estado", labelText: "Donar", labelTextEn: "Donate", onPressed: { ui: [{ toggle: "donate_card_estado", prop: "hidden" }] } });
+  out.push({ type: "Card", key: "donate_card_estado", hidden: true, title: "Donar", titleEn: "Donate", children: [
+    { type: "Text", key: "donate_hint_estado", text: "Elige método de pago", textEn: "Choose a payment method" },
+    { type: "Row", key: "donate_row_estado", wrap: true, gap: 8, children: [
+      { type: "ElevatedButton", key: "donate_kofi_estado", labelText: "Ko-fi", labelTextEn: "Ko-fi", onPressed: { go: { url: { href: "https://ko-fi.com/JuandreXter" } } } },
+      { type: "ElevatedButton", key: "donate_mp_estado", labelText: "MercadoPago", labelTextEn: "MercadoPago", onPressed: { go: { url: { href: "https://link.mercadopago.com.co/juandrexterplugins" } } } }
     ] }
   ] });
 
@@ -1056,11 +1057,12 @@ function ajustesBody(snap, en) {
       color: "muted",
     },
     { type: "Text", text: `Discord RPC v${PLUGIN_VERSION}`, textEn: `Discord RPC v${PLUGIN_VERSION}`, style: "caption", color: "muted" },
-    { type: "Card", key: "donate_card", title: "Donar", titleEn: "Donate", children: [
-      { type: "Text", key: "donate_hint", text: "Elige método de pago", textEn: "Choose a payment method" },
-      { type: "Row", key: "donate_row", wrap: true, gap: 8, children: [
-        { type: "ElevatedButton", key: "donate_kofi", labelText: "Ko-fi", labelTextEn: "Ko-fi", onPressed: { go: { url: { href: "https://ko-fi.com/JuandreXter" } } } },
-        { type: "ElevatedButton", key: "donate_mp", labelText: "MercadoPago", labelTextEn: "MercadoPago", onPressed: { go: { url: { href: "https://link.mercadopago.com.co/juandrexterplugins" } } } }
+    { type: "ElevatedButton", key: "donate_btn_ajustes", labelText: "Donar", labelTextEn: "Donate", onPressed: { ui: [{ toggle: "donate_card_ajustes", prop: "hidden" }] } },
+    { type: "Card", key: "donate_card_ajustes", hidden: true, title: "Donar", titleEn: "Donate", children: [
+      { type: "Text", key: "donate_hint_ajustes", text: "Elige método de pago", textEn: "Choose a payment method" },
+      { type: "Row", key: "donate_row_ajustes", wrap: true, gap: 8, children: [
+        { type: "ElevatedButton", key: "donate_kofi_ajustes", labelText: "Ko-fi", labelTextEn: "Ko-fi", onPressed: { go: { url: { href: "https://ko-fi.com/JuandreXter" } } } },
+        { type: "ElevatedButton", key: "donate_mp_ajustes", labelText: "MercadoPago", labelTextEn: "MercadoPago", onPressed: { go: { url: { href: "https://link.mercadopago.com.co/juandrexterplugins" } } } }
       ] }
     ] },
   ];
