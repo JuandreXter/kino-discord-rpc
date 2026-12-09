@@ -1,0 +1,131 @@
+{
+  "id": "discord-rpc",
+  "name": "Discord RPC",
+  "version": "1.3.0",
+  "apiVersion": 15,
+  "entry": "plugin.js",
+  "icon": "icon.png",
+  "color": "#5865F2",
+  "description": "Muestra en Discord lo que ves en Kino: la película o el capítulo en tu perfil, estado personalizado y una pantalla guía para vincular tu cuenta en un minuto. Funciona solo, sin configurar nada.",
+  "author": "JuandreXter",
+  "creator": "JuandreXter",
+  "homepage": "https://github.com/JuandreXter/kino-discord-rpc",
+  "categories": [
+    "utilities"
+  ],
+  "hosts": [
+    "discord.com",
+    "api.juandiscordrpc.workers.dev",
+    "secrets.kinoverse.app"
+  ],
+  "capabilities": [
+    "tracking",
+    "screen",
+    "playerPanelTab",
+    "notifications",
+    "identity"
+  ],
+  "screen": {
+    "label": "Kino TV",
+    "labelEn": "Kino TV",
+    "iconFile": "screen-icon.png",
+    "menuOpens": "screen",
+    "opensFrom": [
+      "menu",
+      "settings"
+    ],
+    "settingsIn": "screen"
+  },
+  "panel": {
+    "contributes": true,
+    "label": "Discord RPC",
+    "labelEn": "Discord RPC",
+    "iconFile": "panel-icon.png"
+  },
+  "secrets": {
+    "relaySecret": "kino-sealed:v1:nZxeD07u-ctxWNXJ690fXudlgvLDCaDbaNBEdLdJPnAHt2p94YeYQjNqHRyqjstbaNlXPjD6Xe5K4ncsp23sD4wwcJ9DbGQDFWnyqpZYXofGH7fov9X-DIyzTvbaSWtSyGo5KIYT1CKXNFpdCcWrkjn5Qs_T85FMDK380A"
+  },
+  "settings": [
+    {
+      "key": "discord_status",
+      "type": "status",
+      "label": "Estado",
+      "labelEn": "Status"
+    },
+    {
+      "key": "discord_token",
+      "type": "password",
+      "label": "Token de Discord",
+      "labelEn": "Discord token",
+      "hint": "Lo guarda el botón de vincular; también puedes pegarlo aquí a mano",
+      "hintEn": "Filled by the Link button; you can also paste it here manually",
+      "sync": false
+    },
+    {
+      "key": "test_status",
+      "type": "action",
+      "label": "Probar estado ahora",
+      "labelEn": "Test status now",
+      "hint": "Envía un estado de prueba a Discord; se quita solo en un minuto",
+      "hintEn": "Sends a test status to Discord; it clears itself in a minute"
+    },
+    {
+      "key": "unlink_account",
+      "type": "action",
+      "label": "Desvincular cuenta",
+      "labelEn": "Unlink account",
+      "hint": "Borra el token de este aparato y el estado que se está mostrando",
+      "hintEn": "Deletes this device's token and the status being shown"
+    },
+    {
+      "key": "persist_status",
+      "type": "toggle",
+      "label": "Estado personalizado con lo que ves",
+      "labelEn": "Custom status with what you watch",
+      "hint": "Duradero: escribe tu estado de Discord con el título mientras reproduces",
+      "hintEn": "Lasts: writes your Discord status with the title while playing",
+      "default": true
+    },
+    {
+      "key": "donate",
+      "type": "section",
+      "label": "Donar",
+      "labelEn": "Donate",
+      "hint": "Elige método de pago",
+      "hintEn": "Choose a payment method"
+    },
+    {
+      "key": "donate_kofi",
+      "type": "link",
+      "label": "Ko-fi",
+      "labelEn": "Ko-fi",
+      "url": "https://ko-fi.com/JuandreXter"
+    },
+    {
+      "key": "donate_mp",
+      "type": "link",
+      "label": "MercadoPago",
+      "labelEn": "MercadoPago",
+      "url": "https://link.mercadopago.com.co/juandrexterplugins"
+    }
+  ],
+  "enhancements": {
+    "20": {
+      "visualBrowser": true
+    },
+    "23": {
+      "capabilities": [
+        "playerSlot"
+      ],
+      "slot": {
+        "elements": [
+          {
+            "id": "rpc",
+            "kind": "text",
+            "mode": "overlay"
+          }
+        ]
+      }
+    }
+  }
+}
