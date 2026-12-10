@@ -22,7 +22,7 @@
 // y errores clasificados en español e inglés.
 
 const APP_ID = "1570998800338915448";
-const PLUGIN_VERSION = "1.3.0"; // debe coincidir con kino-plugin.json
+const PLUGIN_VERSION = "1.3.1"; // debe coincidir con kino-plugin.json
 const RELAY_URL = "https://api.juandiscordrpc.workers.dev";
 const RELAY_TTL_SEC = 120; // lo que dura sin refresco; el player slot renueva cada 20 s
 const CUSTOM_STATUS_TTL_MS = 6 * 60000;
